@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+config.local.php
+test_pitch.php
+func_spec.md
+functional_specification.md
+functional_spec.md
+table_definitions.md
