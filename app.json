@@ -1,0 +1,16 @@
+{
+  "slug": "patchwork",
+  "name": "Patchwork",
+  "tagline": "Real-Time Emotional Resonance Tracking",
+  "category": "Unscrapable Insights",
+  "image_url": "assets/cards/patchwork.png",
+  "insight_text": "After a pitch rehearsal, people only remember the opening and the ending—and polite feedback hides the exact 90 seconds where you lost the room. A no-look thumb lever captures honest, second-by-second resonance without taking anyone's eyes off the presenter.",
+  "what_it_does": "Turns a rehearsal room's unspoken gut feeling into a live, timestamped engagement curve using a no-look mobile thumb lever, slide markers, and post-pitch analysis.",
+  "how_it_works": "Hosts create a pitch session with a 4-digit access code. Audience members join on their phones and slide a thumb up or down to log 0–100 sentiment at 1Hz while peripheral screen colors confirm their position. Hosts drop live slide markers and review post-pitch peak/trough analysis and 1–5 star verdicts.",
+  "version": "1.0.0",
+  "status": "Live",
+  "live_link": "https://scovell.xyz/patchwork/",
+  "github_link": "https://github.com/thescovells/patchwork",
+  "db_prefix": "pitcher_",
+  "license": "GPL-3.0"
+}

@@ -87,7 +87,7 @@ if (!empty($stream_data)) {
     <!-- Navbar -->
     <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="dashboard.php" class="text-2xl font-extrabold tracking-tight text-white">Pitch<span class="text-indigo-500">Worm</span></a>
+            <a href="dashboard.php" class="text-2xl font-extrabold tracking-tight text-white">Patch<span class="text-indigo-500">work</span></a>
             <div class="flex items-center gap-4 text-sm font-semibold">
                 <a href="dashboard.php" class="text-slate-400 hover:text-white transition-colors">&larr; Back to Dashboard</a>
             </div>
@@ -356,7 +356,10 @@ if (!empty($stream_data)) {
                         try {
                             const res = await fetch('api/markers.php', {
                                 method: 'POST',
-                                headers: {'Content-Type': 'application/json'},
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-Token': <?php echo json_encode(csrf_token()); ?>
+                                },
                                 body: JSON.stringify({
                                     action: 'create',
                                     pitch_id: PITCH_ID,
@@ -381,7 +384,10 @@ if (!empty($stream_data)) {
                         try {
                             const res = await fetch('api/markers.php', {
                                 method: 'POST',
-                                headers: {'Content-Type': 'application/json'},
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-Token': <?php echo json_encode(csrf_token()); ?>
+                                },
                                 body: JSON.stringify({
                                     action: 'delete',
                                     marker_id: id

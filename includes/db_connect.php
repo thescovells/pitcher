@@ -1,6 +1,6 @@
 <?php
 /**
- * PitchWorm - Database Connection Wrapper
+ * Patchwork - Database Connection Wrapper
  * Loads shared scovell.xyz DB credentials from ../../api/db-config.php when available.
  * Optional standalone/local overrides can be placed in config.local.php (gitignored).
  */
@@ -37,6 +37,6 @@ try {
     $pdo = new PDO($dsn, $username, $password, $options);
     $pdo->exec("SET time_zone = '+13:00'");
 } catch (PDOException $e) {
-    error_log("PitchWorm DB Connection Failed: " . $e->getMessage());
-    die("Sorry, PitchWorm is having some trouble connecting to the database. Please try again later.");
+    error_log("Patchwork DB Connection Failed: " . $e->getMessage());
+    die("Sorry, Patchwork is having some trouble connecting to the database. Please try again later.");
 }

@@ -1,31 +1,31 @@
 <?php
 /**
- * PitchWorm (/pitcher/) - App-Specific Header
+ * Patchwork (/patchwork/) - App-Specific Header
  * Used on public documentation pages (about.php, manual.php, api.php).
  */
-$app_slug = 'pitcher';
+$app_slug = 'patchwork';
 require_once __DIR__ . '/../components/head.php';
 require_once __DIR__ . '/../components/brand-bar.php';
 ?>
 
 <!-- App Specific Header -->
 <header class="p-6 md:px-12 flex justify-between items-center bg-brand-dark border-b-4 border-brand-orange text-brand-light">
-    <a href="/pitcher/" class="group flex items-center gap-4">
+    <a href="/patchwork/" class="group flex items-center gap-4">
         <div class="w-12 h-12 bg-brand-orange text-brand-dark flex items-center justify-center font-display font-black text-xl transition-transform group-hover:-rotate-6 border-2 border-brand-light shadow-[4px_4px_0px_#fcfbf9]">
             PW
         </div>
         <div>
-            <h1 class="font-display font-black text-2xl uppercase tracking-tighter leading-none text-white">PitchWorm</h1>
+            <h1 class="font-display font-black text-2xl uppercase tracking-tighter leading-none text-white">Patchwork</h1>
             <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-1">Real-Time Emotional Resonance Tracking</p>
         </div>
     </a>
 
     <nav class="hidden md:flex items-center gap-6 font-bold uppercase tracking-widest text-xs">
-        <a href="/pitcher/" class="hover:text-brand-orange transition-colors">Home</a>
-        <a href="/pitcher/join_pitch.php" class="hover:text-brand-orange transition-colors">Join Pitch</a>
-        <a href="/pitcher/manual.php" class="hover:text-brand-orange transition-colors">Manual</a>
-        <a href="/pitcher/about.php" class="hover:text-brand-orange transition-colors">About</a>
-        <a href="/pitcher/api.php" class="hover:text-brand-orange transition-colors">API</a>
+        <a href="/patchwork/" class="hover:text-brand-orange transition-colors">Home</a>
+        <a href="/patchwork/join_pitch.php" class="hover:text-brand-orange transition-colors">Join Pitch</a>
+        <a href="/patchwork/manual.php" class="hover:text-brand-orange transition-colors">Manual</a>
+        <a href="/patchwork/about.php" class="hover:text-brand-orange transition-colors">About</a>
+        <a href="/patchwork/api.php" class="hover:text-brand-orange transition-colors">API</a>
     </nav>
 
     <!-- Mobile Menu Button -->
@@ -40,7 +40,7 @@ require_once __DIR__ . '/../components/brand-bar.php';
 <div id="app-mobile-menu" class="fixed inset-0 bg-brand-dark/95 z-[100] transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col text-white">
     <div class="p-6 flex justify-between items-center border-b border-white/10">
         <div class="font-display font-black text-2xl uppercase tracking-tighter">
-            PitchWorm
+            Patchwork
         </div>
         <button id="app-menu-close" class="text-gray-400 font-black uppercase text-xs">
             [ Close ]
@@ -48,11 +48,11 @@ require_once __DIR__ . '/../components/brand-bar.php';
     </div>
 
     <div class="flex-grow flex flex-col justify-center items-center gap-8 p-12 text-center">
-        <a href="/pitcher/" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">Home</a>
-        <a href="/pitcher/join_pitch.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">Join Pitch</a>
-        <a href="/pitcher/manual.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">Manual</a>
-        <a href="/pitcher/about.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">About</a>
-        <a href="/pitcher/api.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">API Docs</a>
+        <a href="/patchwork/" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">Home</a>
+        <a href="/patchwork/join_pitch.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">Join Pitch</a>
+        <a href="/patchwork/manual.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">Manual</a>
+        <a href="/patchwork/about.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">About</a>
+        <a href="/patchwork/api.php" class="font-display font-black text-3xl uppercase tracking-tighter hover:text-brand-orange transition-colors">API Docs</a>
 
         <div class="mt-8 pt-8 border-t border-white/10 w-full flex flex-col gap-4">
             <a href="/" class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white">Back to TheScovells</a>

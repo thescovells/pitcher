@@ -27,6 +27,10 @@ if (!$pitch) {
 
 // Handle State Change (Start/End)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_status'])) {
+    if (!verify_csrf_token()) {
+        http_response_code(403);
+        die("Invalid CSRF token.");
+    }
     $new_status = $_POST['new_status'];
     if (in_array($new_status, ['waiting', 'active', 'ended'])) {
         $stmt = $pdo->prepare("UPDATE pitcher_pitches SET status = ? WHERE id = ?");
@@ -41,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_status'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PitchWorm - <?php echo htmlspecialchars($pitch['name']); ?></title>
+    <title>Patchwork - <?php echo htmlspecialchars($pitch['name']); ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
@@ -90,6 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_status'])) {
 
         <div class="flex gap-3">
             <form action="pitch_admin.php?id=<?php echo $pitch_id; ?>" method="POST" class="inline-block">
+                <?php echo csrf_field(); ?>
                 <?php if ($pitch['status'] === 'waiting'): ?>
                     <input type="hidden" name="new_status" value="active">
                     <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center">
@@ -141,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_status'])) {
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                     <p class="text-lg">Waiting for pitch to start.</p>
-                    <p class="text-sm mt-2 max-w-sm text-center">Have your audience go to <strong><?php echo $_SERVER['HTTP_HOST']; ?>/pitcher/</strong> and enter code <strong><?php echo $pitch['access_code']; ?></strong></p>
+                    <p class="text-sm mt-2 max-w-sm text-center">Have your audience go to <strong><?php echo htmlspecialchars($_SERVER['HTTP_HOST']); ?>/patchwork/</strong> and enter code <strong><?php echo $pitch['access_code']; ?></strong></p>
                 </div>
             <?php endif; ?>
             

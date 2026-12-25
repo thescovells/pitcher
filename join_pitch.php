@@ -11,7 +11,7 @@ $last_code = $_SESSION['part_last_code'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Join PitchWorm</title>
+    <title>Join Patchwork</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
@@ -22,7 +22,7 @@ $last_code = $_SESSION['part_last_code'] ?? '';
 
     <div class="w-full max-w-sm">
         <div class="text-center mb-10">
-            <h1 class="text-4xl font-extrabold text-white tracking-tight">Pitch<span class="text-indigo-500">Worm</span></h1>
+            <h1 class="text-4xl font-extrabold text-white tracking-tight">Patch<span class="text-indigo-500">work</span></h1>
             <p class="text-slate-400 mt-2 text-lg">Join the Audience</p>
         </div>
 
@@ -33,6 +33,7 @@ $last_code = $_SESSION['part_last_code'] ?? '';
         <?php endif; ?>
 
         <form action="join.php" method="POST" class="space-y-5">
+            <?php echo csrf_field(); ?>
             <div>
                 <label for="code" class="block text-sm font-semibold text-slate-300 mb-2 uppercase tracking-wider">Access Code</label>
                 <input type="text" id="code" name="code" required value="<?php echo htmlspecialchars($last_code); ?>"

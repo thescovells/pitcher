@@ -13,6 +13,11 @@ $host_id = $_SESSION['host_id'];
 
 // Handle Create Pitch
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create_pitch') {
+    if (!verify_csrf_token()) {
+        $_SESSION['msg'] = "Invalid or expired form session. Please try again.";
+        header("Location: dashboard.php");
+        exit;
+    }
     $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
     if (!empty($name)) {
         $max_attempts = 10;
@@ -47,7 +52,7 @@ $pitches = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PitchWorm - Dashboard</title>
+    <title>Patchwork - Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
@@ -61,7 +66,7 @@ $pitches = $stmt->fetchAll();
         <!-- Header -->
         <header class="flex justify-between items-center mb-10 pb-6 border-b border-slate-700">
             <div>
-                <h1 class="text-3xl font-extrabold text-white tracking-tight">Pitch<span class="text-indigo-500">Worm</span></h1>
+                <h1 class="text-3xl font-extrabold text-white tracking-tight">Patch<span class="text-indigo-500">work</span></h1>
                 <p class="text-slate-400 mt-1 text-sm">Dashboard</p>
             </div>
             <div>
@@ -129,6 +134,7 @@ $pitches = $stmt->fetchAll();
                 <h2 class="text-xl font-semibold mb-4">New Pitch</h2>
                 <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
                     <form action="dashboard.php" method="POST" class="space-y-4">
+                        <?php echo csrf_field(); ?>
                         <input type="hidden" name="action" value="create_pitch">
                         <div>
                             <label for="name" class="block text-sm font-medium text-slate-300 mb-1">Pitch Name / Project</label>

@@ -1,14 +1,14 @@
 <?php
 /**
- * PitchWorm (/pitcher/) - App-Specific Footer
+ * Patchwork (/patchwork/) - App-Specific Footer
  */
-$app_slug = 'pitcher';
+$app_slug = 'patchwork';
 ?>
     <footer class="bg-brand-dark text-gray-400 py-12 px-6 border-t-8 border-brand-orange mt-auto">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-10">
                 <div>
-                    <h3 class="font-display font-black text-xl text-white uppercase tracking-tighter mb-2">PitchWorm</h3>
+                    <h3 class="font-display font-black text-xl text-white uppercase tracking-tighter mb-2">Patchwork</h3>
                     <p class="text-sm max-w-md">Real-time audience sentiment tracking (&ldquo;the Worm&rdquo;) with a no-look mobile lever, live slide markers, and post-pitch analysis.</p>
                 </div>
 
@@ -16,7 +16,7 @@ $app_slug = 'pitcher';
                     <?php require_once __DIR__ . '/../components/footer-links.php'; ?>
                     <div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-wider">
                         <a href="/about.php" class="text-gray-400 hover:text-brand-orange transition-colors">About TheScovells</a>
-                        <a href="https://github.com/thescovells/pitcher" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:text-white transition-colors">Fork on GitHub &rarr;</a>
+                        <a href="https://github.com/thescovells/patchwork" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:text-white transition-colors">Fork on GitHub &rarr;</a>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PitchWorm - Real-time Emotional Resonance Tracking</title>
+    <title>Patchwork - Real-time Emotional Resonance Tracking</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -25,7 +25,7 @@
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
 
-    <?php $app_slug = 'pitcher'; require_once __DIR__ . '/../components/brand-bar.php'; ?>
+    <?php $app_slug = 'patchwork'; require_once __DIR__ . '/../components/brand-bar.php'; ?>
 
     <!-- Navigation -->
     <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
@@ -34,7 +34,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-500" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd" />
                 </svg>
-                Pitch<span class="text-indigo-500">Worm</span>
+                Patch<span class="text-indigo-500">work</span>
             </a>
             <div class="space-x-2 md:space-x-4 flex items-center">
                 <a href="about.php" class="hidden md:inline-block text-slate-300 hover:text-white transition-colors text-sm font-semibold">About</a>
@@ -97,7 +97,7 @@
                             <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
                             <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
                         </div>
-                        <div class="mx-auto bg-slate-800 rounded-md py-1 px-4 text-xs font-mono text-slate-400" id="mockup-url">auth.pitchworm.app/live</div>
+                        <div class="mx-auto bg-slate-800 rounded-md py-1 px-4 text-xs font-mono text-slate-400" id="mockup-url">patchwork.scovell.xyz/live</div>
                     </div>
                     
                     <!-- View 1: Dashboard Mockup Content -->
@@ -343,10 +343,10 @@
     <footer class="bg-slate-900 py-12 mt-auto relative z-10">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="text-2xl font-extrabold tracking-tight text-white opacity-50">
-                PitchWorm
+                Patchwork
             </div>
             <div class="text-slate-500 text-sm">
-                &copy; <?php echo date('Y'); ?> Shiny Toys. All rights reserved.
+                &copy; <?php echo date('Y'); ?> TheScovells. All rights reserved.
             </div>
             <div class="flex gap-6">
                 <a href="contact.php" class="text-slate-400 hover:text-white transition-colors">Contact</a>
@@ -368,10 +368,10 @@
             
             // Update URL bar
             const urls = {
-                'dashboard': 'auth.pitchworm.app/live',
-                'analysis': 'auth.pitchworm.app/analysis/9482',
-                'mobile': 'pitchworm.app/lever (Mobile UI)',
-                'ratings': 'auth.pitchworm.app/results'
+                'dashboard': 'patchwork.scovell.xyz/live',
+                'analysis': 'patchwork.scovell.xyz/analysis/9482',
+                'mobile': 'patchwork.scovell.xyz/lever (Mobile UI)',
+                'ratings': 'patchwork.scovell.xyz/results'
             };
             document.getElementById('mockup-url').innerText = urls[viewId];
 

@@ -28,6 +28,11 @@ try {
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (!verify_csrf_token()) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Invalid CSRF token']);
+            exit;
+        }
         $json = file_get_contents('php://input');
         $data = json_decode($json, true);
         

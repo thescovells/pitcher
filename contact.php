@@ -6,23 +6,27 @@ $success = false;
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
-    $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
-    $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
-
-    if (empty($name) || empty($email) || empty($message) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = "Please fill out all fields with a valid email address.";
+    if (!verify_csrf_token()) {
+        $error = "Invalid or expired form session. Please try again.";
     } else {
-        // Send email to admin
-        $admin_email = "tscovell@gmail.com";
-        $subject = "PitchWorm Enquiry from $name";
-        $body = "Name: $name\nEmail: $email\n\nMessage:\n$message";
-        $headers = "From: noreply@scovell.xyz\r\nReply-To: $email\r\n";
+        $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
+        $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
+        $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
 
-        if (@mail($admin_email, $subject, $body, $headers)) {
-            $success = true;
+        if (empty($name) || empty($email) || empty($message) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = "Please fill out all fields with a valid email address.";
         } else {
-            $error = "Sorry, there was a problem sending your message. Please try again later.";
+            // Send email to admin (read from env/config or generic fallback)
+            $admin_email = getenv('CONTACT_EMAIL') ?: (defined('CONTACT_EMAIL') ? CONTACT_EMAIL : 'hello@scovell.xyz');
+            $subject = "Patchwork Enquiry from $name";
+            $body = "Name: $name\nEmail: $email\n\nMessage:\n$message";
+            $headers = "From: noreply@scovell.xyz\r\nReply-To: $email\r\n";
+
+            if (@mail($admin_email, $subject, $body, $headers)) {
+                $success = true;
+            } else {
+                $error = "Sorry, there was a problem sending your message. Please try again later.";
+            }
         }
     }
 }
@@ -32,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact PitchWorm</title>
+    <title>Contact Patchwork</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
@@ -44,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Navigation -->
     <nav class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.php" class="text-2xl font-extrabold tracking-tight text-white">Pitch<span class="text-indigo-500">Worm</span></a>
+            <a href="index.php" class="text-2xl font-extrabold tracking-tight text-white">Patch<span class="text-indigo-500">work</span></a>
             <div class="space-x-4">
                 <a href="index.php" class="text-slate-300 hover:text-white transition-colors text-sm font-semibold">Home</a>
                 <a href="login.php" class="text-slate-300 hover:text-white transition-colors text-sm font-semibold">Host Login</a>
@@ -58,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="max-w-xl w-full">
             <div class="text-center mb-10">
                 <h1 class="text-4xl font-black mb-4 text-white tracking-tight">Get in Touch</h1>
-                <p class="text-lg text-slate-400">Have questions about PitchWorm or want to request custom features for your agency? Drop us a line.</p>
+                <p class="text-lg text-slate-400">Have questions about Patchwork or want to request custom features for your agency? Drop us a line.</p>
             </div>
 
             <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-xl">
@@ -80,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php endif; ?>
 
                     <form action="contact.php" method="POST" class="space-y-6">
+                        <?php echo csrf_field(); ?>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-sm font-medium text-slate-300 mb-1">Name</label>
@@ -105,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- Footer -->
     <footer class="border-t border-slate-800 py-8 text-center mt-auto">
-        <p class="text-slate-500 text-sm">&copy; <?php echo date('Y'); ?> PitchWorm. All rights reserved.</p>
+        <p class="text-slate-500 text-sm">&copy; <?php echo date('Y'); ?> Patchwork. All rights reserved.</p>
     </footer>
 
 </body>

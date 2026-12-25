@@ -66,7 +66,8 @@ async function syncSentiment() {
         const res = await fetch('api/record_sentiment.php', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.CSRF_TOKEN || ''
             },
             body: JSON.stringify(payload)
         });

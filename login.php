@@ -13,7 +13,7 @@ if (isset($_SESSION['host_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PitchWorm - Host Login</title>
+    <title>Patchwork - Host Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
@@ -21,13 +21,13 @@ if (isset($_SESSION['host_id'])) {
     </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
-    <?php $app_slug = 'pitcher'; require_once __DIR__ . '/../components/brand-bar.php'; ?>
+    <?php $app_slug = 'patchwork'; require_once __DIR__ . '/../components/brand-bar.php'; ?>
     <div class="flex-grow flex flex-col items-center justify-center p-4">
 
     <div class="max-w-md w-full bg-slate-800 rounded-2xl shadow-xl overflow-hidden border border-slate-700">
         <div class="p-8">
             <div class="text-center mb-8">
-                <h1 class="text-3xl font-extrabold text-white tracking-tight">Pitch<span class="text-indigo-500">Worm</span></h1>
+                <h1 class="text-3xl font-extrabold text-white tracking-tight">Patch<span class="text-indigo-500">work</span></h1>
                 <p class="text-slate-400 mt-2 text-sm">Real-time Emotional Resonance Tracking</p>
             </div>
             
@@ -46,6 +46,7 @@ if (isset($_SESSION['host_id'])) {
             <?php endif; ?>
 
             <form action="auth_request.php" method="POST" class="space-y-4">
+                <?php echo csrf_field(); ?>
                 <div>
                     <label for="email" class="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
                     <input type="email" id="email" name="email" required 
@@ -61,11 +62,11 @@ if (isset($_SESSION['host_id'])) {
         <div class="bg-slate-800 border-t border-slate-700 p-4 text-center space-y-2">
             <p class="text-xs text-slate-500">No password required. We'll email you a secure login link.</p>
             <div class="text-[11px] text-slate-400">
-                <a href="/pitcher/about.php" class="text-indigo-400 hover:underline">About</a> &bull;
-                <a href="/pitcher/manual.php" class="text-indigo-400 hover:underline">Manual</a> &bull;
-                <a href="/pitcher/api.php" class="text-indigo-400 hover:underline">API</a> &bull;
+                <a href="/patchwork/about.php" class="text-indigo-400 hover:underline">About</a> &bull;
+                <a href="/patchwork/manual.php" class="text-indigo-400 hover:underline">Manual</a> &bull;
+                <a href="/patchwork/api.php" class="text-indigo-400 hover:underline">API</a> &bull;
                 <a href="/tools-database/" class="hover:underline">All Tools</a> &bull;
-                <a href="/help.php?app=pitcher" class="hover:underline">Get Help</a>
+                <a href="/help.php?app=patchwork" class="hover:underline">Get Help</a>
             </div>
         </div>
     </div>

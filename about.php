@@ -1,6 +1,6 @@
 <?php
-$app_slug = 'pitcher';
-$page_title = 'About PitchWorm';
+$app_slug = 'patchwork';
+$page_title = 'About Patchwork';
 require_once __DIR__ . '/header.php';
 ?>
 
@@ -12,7 +12,7 @@ require_once __DIR__ . '/header.php';
                 Read the room. <span class="text-brand-orange">Literally.</span>
             </h2>
             <p class="text-xl text-gray-700 font-medium max-w-3xl">
-                PitchWorm turns a rehearsal room&rsquo;s unspoken gut feeling into a live, timestamped engagement curve (&ldquo;the Worm&rdquo;) using a no-look mobile thumb lever, slide markers, and post-pitch analysis.
+                Patchwork turns a rehearsal room&rsquo;s unspoken gut feeling into a live, timestamped engagement curve (&ldquo;the Worm&rdquo;) using a no-look mobile thumb lever, slide markers, and post-pitch analysis.
             </p>
         </div>
 
@@ -59,13 +59,13 @@ require_once __DIR__ . '/header.php';
         </div>
 
         <div class="pt-4 flex flex-wrap gap-4">
-            <a href="/pitcher/" class="bg-brand-dark text-brand-light px-8 py-4 font-bold text-sm uppercase tracking-widest messy-border hover:bg-brand-orange transition-colors">
-                Open PitchWorm &rarr;
+            <a href="/patchwork/" class="bg-brand-dark text-brand-light px-8 py-4 font-bold text-sm uppercase tracking-widest messy-border hover:bg-brand-orange transition-colors">
+                Open Patchwork &rarr;
             </a>
-            <a href="/pitcher/manual.php" class="bg-white text-brand-dark px-8 py-4 font-bold text-sm uppercase tracking-widest messy-border-alt hover:bg-gray-100 transition-colors">
+            <a href="/patchwork/manual.php" class="bg-white text-brand-dark px-8 py-4 font-bold text-sm uppercase tracking-widest messy-border-alt hover:bg-gray-100 transition-colors">
                 Read Host Manual
             </a>
-            <a href="https://github.com/thescovells/pitcher" target="_blank" rel="noopener noreferrer" class="bg-white text-brand-dark px-8 py-4 font-bold text-sm uppercase tracking-widest border-2 border-brand-dark hover:bg-brand-dark hover:text-white transition-colors">
+            <a href="https://github.com/thescovells/patchwork" target="_blank" rel="noopener noreferrer" class="bg-white text-brand-dark px-8 py-4 font-bold text-sm uppercase tracking-widest border-2 border-brand-dark hover:bg-brand-dark hover:text-white transition-colors">
                 View Source on GitHub
             </a>
         </div>

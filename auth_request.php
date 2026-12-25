@@ -7,6 +7,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+if (!verify_csrf_token()) {
+    $_SESSION['error'] = "Invalid or expired form session. Please try again.";
+    header("Location: login.php");
+    exit;
+}
+
 $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -49,8 +55,8 @@ try {
 
     // 6. "Send" the email
     // In a real app we'd use a mail service. Here we use basic mail() but also output for dev.
-    $subject = "PitchWorm - Your Magic Login Link";
-    $message = "Hello,\n\nClick the link below to securely log in to PitchWorm on scovell.xyz:\n\n$magic_link\n\nThis link will expire in 15 minutes.\n\n- TheScovells / PitchWorm";
+    $subject = "Patchwork - Your Magic Login Link";
+    $message = "Hello,\n\nClick the link below to securely log in to Patchwork on scovell.xyz:\n\n$magic_link\n\nThis link will expire in 15 minutes.\n\n- TheScovells / Patchwork";
     $headers = 'From: noreply@scovell.xyz' . "\r\n" .
                'Reply-To: noreply@scovell.xyz' . "\r\n" .
                'X-Mailer: PHP/' . phpversion();

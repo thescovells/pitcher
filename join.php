@@ -8,6 +8,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+if (!verify_csrf_token()) {
+    $_SESSION['part_error'] = "Invalid or expired form session. Please try again.";
+    header("Location: join_pitch.php");
+    exit;
+}
+
 $code = trim(filter_input(INPUT_POST, 'code', FILTER_SANITIZE_STRING));
 $name = trim(filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING));
 

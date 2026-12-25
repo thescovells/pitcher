@@ -8,6 +8,10 @@ $pitch_id = $_SESSION['part_pitch_id'] ?? null;
 $submitted = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pitch_id) {
+    if (!verify_csrf_token()) {
+        http_response_code(403);
+        die("Invalid CSRF token.");
+    }
     $stars = filter_input(INPUT_POST, 'stars', FILTER_VALIDATE_INT);
     if ($stars >= 1 && $stars <= 5) {
         $stmt = $pdo->prepare("INSERT INTO pitcher_final_ratings (pitch_id, stars) VALUES (?, ?)");
@@ -63,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pitch_id) {
             </div>
 
             <form action="rate.php" method="POST" class="flex flex-row flex-row-reverse justify-center gap-2" id="star-rating">
+                <?php echo csrf_field(); ?>
                 
                 <!-- We use flex-row-reverse + sibling selectors to handle hover states purely in CSS if desired, 
                      but standard styling is fine too. Let's do a simple interactive block set. -->

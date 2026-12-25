@@ -1,15 +1,23 @@
-# PitchWorm — Subdirectory Security & Isolation (/pitcher/)
+# Patchwork — Subdirectory Security & Isolation (/patchwork/)
 Options -Indexes
 
-# Block direct web access to internal directories
+# Block direct web access to dotfiles (.git, .env, .vscode) and internal directories
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /pitcher/
+    RewriteBase /patchwork/
+    RewriteRule (^|/)\.(git|env|vscode) - [F,L]
     RewriteRule ^includes/ - [F,L]
 </IfModule>
 
-# Prevent direct HTTP access to sensitive config, SQL, test scripts, docs, and dotfiles
-<FilesMatch "^(config(\.local|\.example)?\.php|test_pitch\.php|.*\.(sql|md)|\..*)$">
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Prevent direct HTTP access to sensitive config, SQL, docs, and dotfiles
+<FilesMatch "^(config(\.local|\.example)?\.php|.*\.(sql|md|sqlite|sqlite3|log)|\..*)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

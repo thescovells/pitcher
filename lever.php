@@ -31,7 +31,7 @@ if (!$pitch || $pitch['status'] !== 'active') {
     <!-- Keep the screen on if supported -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>PitchWorm - Voting</title>
+    <title>Patchwork - Voting</title>
     <style>
         /* CSS reset & base styles */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -104,6 +104,9 @@ if (!$pitch || $pitch['status'] !== 'active') {
     
     <div id="thumb-indicator"></div>
 
+    <script>
+        window.CSRF_TOKEN = <?php echo json_encode(csrf_token()); ?>;
+    </script>
     <script src="assets/js/lever.js"></script>
 </body>
 </html>

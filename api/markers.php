@@ -41,6 +41,11 @@ if ($method === 'GET') {
 
 // Handle POST: Create/Delete a marker
 if ($method === 'POST') {
+    if (!verify_csrf_token()) {
+        http_response_code(403);
+        echo json_encode(['error' => 'Invalid CSRF token']);
+        exit;
+    }
     // We expect JSON payload
     $input = json_decode(file_get_contents('php://input'), true);
     $action = $input['action'] ?? '';
